@@ -1,0 +1,6 @@
+Nedbank;11.5
+Capitec;13.0
+Tyme;15.5
+Standard Bank;10.0
+ FNB;12.5
+New Bank;10.0
