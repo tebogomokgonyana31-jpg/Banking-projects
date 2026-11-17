@@ -1,0 +1,2 @@
+2026-11-12 13:35 | Bank Custom rate | Car R250000 | Deposit R50000 | Rate 11.5% | Years 5 | Balloon R0 | Salary R15000
+2026-11-12 13:36 | Bank Custom rate | Car R250000 | Deposit R50000 | Rate 11.5% | Years 5 | Balloon R0 | Salary R15000

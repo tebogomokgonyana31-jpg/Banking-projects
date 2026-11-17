@@ -69,7 +69,7 @@ public class BioLock {
             eyeDetector = null;
             System.err.println("OpenCV cascade loading failed: " + ex.getMessage());
         }
-        LibVosk.setLogLevel(LogLevel.WARNINGS);
+        LibVosk.setLogLevel(LogitgLevel.WARNINGS);
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             if (camera != null) camera.release();
