@@ -43,7 +43,7 @@ public class paySmart {
 
     /** One row of the bank comparison. */
     static class Quote {
-        String name;
+        String name; 
         double rate, monthly, interest, total;
         Quote(String name, double rate, double monthly, double interest, double total) {
             this.name = name; this.rate = rate; this.monthly = monthly;
