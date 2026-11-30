@@ -1,0 +1,18 @@
+==================================================
+               ACCOUNT STATEMENT
+==================================================
+Account Number : 1001
+Account Holder : Tebogo Gift Mokgonyana
+Account Type   : Savings Account (6.0% interest)
+Printed        : 2026-11-30 11:43:15
+--------------------------------------------------
+[2026-11-30 11:43:15] Account created with balance: R1000.00
+[2026-11-30 11:43:15] Deposited: R500.00 | New Balance: R1500.00
+[2026-11-30 11:43:15] Withdrew: R200.00 | New Balance: R1300.00
+[2026-11-30 11:43:15] Interest added: R65.00 | New Balance: R1365.00
+[2026-11-30 11:43:15] Transfer out to 2001: R300.00 | New Balance: R1065.00
+[2026-11-30 11:43:15] Account holder changed from Tebogo Gift to Tebogo Gift Mokgonyana
+[2026-11-30 11:43:15] Interest rate changed to 6.0%
+--------------------------------------------------
+Closing Balance: R1065.00
+==================================================
