@@ -1,0 +1,158 @@
+# BankMatch (Java)
+
+BankMatch is a console application that matches a person to the bank products that suit them, the way a job board matches people to jobs. Banks "post" products (loans, credit cards and savings accounts), the user creates a profile, and BankMatch scores every product against that profile. Users can save products, apply for them, and manage the accounts that get opened when an application is approved.
+
+## Features
+
+- **Profile:** name, monthly salary, credit score and the product you need.
+- **Match score:** every product gets a score out of 100 based on your profile.
+- **Browse and filter:** see all products with match scores, or filter by Loan, Credit Card or Savings.
+- **Save / bookmark** products you like.
+- **Apply** for a product and get an instant status: Approved, Under Review or Declined.
+- **Accounts:** an approved application opens an account with deposits, withdrawals, transfers and printable statements.
+- **Full CRUD** on every part of the app (see the table below).
+- **Safe input:** typing text instead of a number, or picking an option that doesn't exist, never crashes the program.
+
+## Full CRUD
+
+| What | Create | Replace | Update | Delete |
+|---|---|---|---|---|
+| Profile | Create at start | Replace whole profile | Update name, salary, credit score or need | n/a |
+| Bank products | Post a new product | Replace a product | Update rate, min salary, max amount or min credit | Delete a product |
+| Saved products | Save / bookmark | Replace a saved product with another | n/a | Remove a saved product |
+| Applications | Apply | Replace with a different product | Update the requested amount | Withdraw an application |
+
+Safety rules: a product cannot be replaced or deleted while an application exists for it, and an application with an account can only be withdrawn when the account balance is R0.00.
+
+## Banking Features
+
+Approved applications open an account (ACC1001, ACC1002, and so on) with these operations:
+
+- **Deposit**
+- **Withdraw:** for Loan and Credit Card accounts this draws on the approved credit limit.
+- **Transfer** between your own accounts, using the same limit rules.
+- **Printable statement:** shown on screen and saved as `statement_<accountNumber>.txt`.
+
+## How the Match Score Works
+
+| Part | Points | How it is worked out |
+|---|---|---|
+| Product type | 40 | Full points if the product is what you said you need |
+| Salary | 30 | Full points if your salary meets the minimum, otherwise in proportion |
+| Credit score | 30 | Full points if your score meets the minimum, otherwise in proportion |
+
+**Application result**
+
+| Condition | Status |
+|---|---|
+| Salary or credit score below the product's minimum | DECLINED, with the reason |
+| Meets the minimums and match is 70% or more | APPROVED, and an account is opened |
+| Meets the minimums but match is below 70% | UNDER REVIEW |
+
+**Maximum amount:** for Loans and Credit Cards it is the most you can request, which becomes your credit limit. For Savings it is the largest opening deposit.
+
+## Menu
+
+```
+1.  Browse All Products with Match Score
+2.  Search / Filter by Product Type
+3.  Save / Bookmark a Product
+4.  Apply for a Product
+5.  View My Saved
+6.  View My Applications
+7.  Manage Saved (Replace / Remove)
+8.  Manage Applications (Update / Replace / Withdraw)
+9.  My Profile (View / Update / Replace)
+10. Bank Products (Create / Replace / Update / Delete)
+11. My Accounts (Deposit / Withdraw / Transfer / Statement)
+0.  Exit
+```
+
+## Starting Products
+
+| Bank | Type | Rate | Min Salary | Max Amount | Min Credit |
+|---|---|---|---|---|---|
+| Capitec | Loan | 12.5% | R2500 | R5000 | 600 |
+| FNB | Loan | 15.0% | R3200 | R8000 | 650 |
+| ABSA | Credit Card | 18.0% | R800 | R6000 | 620 |
+| Standard Bank | Credit Card | 16.5% | R1000 | R10000 | 680 |
+| Nedbank | Savings | 7.5% | R0 | R1000 | 300 |
+| Capitec | Savings | 8.0% | R0 | R500 | 300 |
+
+## Project Structure
+
+```
+BankMatch/
+├── Main.java    # BankProduct, User, Account, Application and the menu in Main
+└── README.md
+```
+
+| Class | Purpose |
+|---|---|
+| `BankProduct` | A product posted by a bank, with match score and eligibility |
+| `User` | The user's profile |
+| `Account` | Balance, credit limit, deposits, withdrawals, history and statements |
+| `Application` | A product application and its status |
+| `Util` | Money formatting and timestamps |
+| `Main` | Menus, input checking and all the CRUD actions |
+
+## Requirements
+
+- Java Development Kit (JDK) 8 or higher
+
+## How to Run
+
+```bash
+# Compile
+javac Main.java
+
+# Run
+java Main
+```
+
+## Example Session
+
+```
+=== Welcome to BankMatch ===
+Find the bank product that matches YOU
+
+Enter your name: Tebogo
+Enter monthly salary (R): 15000
+Enter credit score (300-850): 700
+What do you need? (Loan / Credit Card / Savings): Loan
+
+[1]
+Capitec - Loan
+  Interest Rate : 12.50%
+  Min Salary    : R2500.00
+  Max Amount    : R5000.00
+  Min Credit    : 600
+  Match Score   : 100%
+  Eligible      : Yes
+
+Application Sent to Capitec!
+Your Match was: 100%
+Status: APPROVED - account ACC1001 opened
+
+Deposited R500.00 | New Balance: R500.00
+Withdrew R2000.00 | New Balance: R-1500.00
+Exceeds your credit limit of R3000.00!
+```
+
+## Possible Improvements
+
+- Save profiles, applications and accounts to a database (PostgreSQL or Oracle) so data survives restarts
+- Turn the console app into a Spring Boot REST API
+- Admin login for the Bank Products menu
+- Real interest and repayment schedules for loans and credit cards
+- Unit tests with JUnit
+
+## Author
+
+**Tebogo Mokgonyana**
+Backend Software Engineer | JAVA Programmer | Springboot | SQL + Databases | API integration | Banking & FinTech
+Tembisa, Gauteng, South Africa
+
+## License
+
+This project is open source. Add a license of your choice (for example MIT) before publishing.
